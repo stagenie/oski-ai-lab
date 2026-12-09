@@ -35,8 +35,16 @@
                             <field name="user_id"/>
                         </group>
                         <group>
-                            <field name="category"/>
-                            <field name="summary"/>
+                            <label for="category"/>
+                            <div class="d-flex align-items-baseline">
+                                <field name="category" class="flex-grow-1"/>
+                                <widget name="ailab_fill" field="category"/>
+                            </div>
+                            <label for="summary"/>
+                            <div class="d-flex align-items-baseline">
+                                <field name="summary" class="flex-grow-1"/>
+                                <widget name="ailab_fill" field="summary"/>
+                            </div>
                         </group>
                     </group>
                     <group string="Demande">

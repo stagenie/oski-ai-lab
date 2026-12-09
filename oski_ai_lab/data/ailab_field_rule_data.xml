@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ailab_rule_request_summary" model="ailab.field.rule">
+        <field name="name">Demande : résumé</field>
+        <field name="model_id" ref="model_ailab_request"/>
+        <field name="field_id" ref="field_ailab_request__summary"/>
+        <field name="source_field_ids" eval="[Command.set([ref('field_ailab_request__name'), ref('field_ailab_request__description')])]"/>
+        <field name="prompt">Résume la demande en une phrase de quinze mots au plus.</field>
+    </record>
+    <record id="ailab_rule_request_category" model="ailab.field.rule">
+        <field name="name">Demande : catégorie</field>
+        <field name="model_id" ref="model_ailab_request"/>
+        <field name="field_id" ref="field_ailab_request__category"/>
+        <field name="source_field_ids" eval="[Command.set([ref('field_ailab_request__name'), ref('field_ailab_request__description')])]"/>
+        <field name="prompt">Classe la demande. question : le client veut un renseignement. incident : quelque chose ne marche pas ou manque. quote : le client veut un prix. other : le reste.</field>
+    </record>
+
+    <record id="ailab_cron_fill" model="ir.cron">
+        <field name="name">AI Lab : remplir les champs vides</field>
+        <field name="model_id" ref="model_ailab_field_rule"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_fill()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="False"/>
+    </record>
+</odoo>

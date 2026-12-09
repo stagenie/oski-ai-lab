@@ -1,6 +1,6 @@
 {
     'name': 'OSki AI Lab',
-    'version': '20.0.1.3.0',
+    'version': '20.0.1.4.0',
     'category': 'Productivity',
     'summary': "Module compagnon du livre « L'IA à l'intérieur, côté code »",
     'description': """
@@ -17,7 +17,9 @@ tester sans clé d'API ni réseau.
         'security/ir.access.csv',
         'views/ailab_request_views.xml',
         'views/ailab_provider_views.xml',
+        'views/ailab_field_rule_views.xml',
         'data/ailab_provider_data.xml',
+        'data/ailab_field_rule_data.xml',
     ],
     'demo': [
         'demo/ailab_request_demo.xml',
