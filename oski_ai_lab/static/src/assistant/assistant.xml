@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+<t t-name="oski_ai_lab.Assistant">
+    <Dropdown position="'bottom-end'" state="this.dropdown" menuClass="'o_ailab_assistant p-0'" bottomSheet="false">
+        <button class="o_ailab_assistant_toggle" title="Assistant">
+            <i class="oi" data-icon="wand_stars" role="img" aria-label="Assistant"/>
+        </button>
+        <t t-set-slot="content">
+            <div class="d-flex flex-column" style="width: 420px; max-width: 95vw;">
+                <div class="d-flex align-items-center px-3 py-2 border-bottom">
+                    <span class="fw-bold flex-grow-1">Assistant</span>
+                    <!-- Toujours dans la page, seulement masqué : un bouton retiré du DOM pendant son propre clic
+                         fait croire au menu que l'on a cliqué dehors, et il se referme. -->
+                    <button type="button" class="btn btn-link btn-sm p-0" t-att-class="{'invisible': !this.state.turns.length}"
+                            name="ailab_clear" t-on-click="this.clear">Effacer</button>
+                </div>
+                <div class="o_ailab_turns px-3 py-2 overflow-auto" style="max-height: 55vh;">
+                    <div t-if="!this.state.turns.length" class="text-muted small">
+                        Posez une question sur vos données. Les réponses viennent de ce que vous avez le droit de lire.
+                    </div>
+                    <t t-foreach="this.state.turns" t-as="turn" t-key="turn_index">
+                        <div t-att-class="{'o_ailab_turn mb-2': true, 'text-end': turn.role === 'user'}" t-att-data-role="turn.role">
+                            <div t-if="turn.steps and turn.steps.length" class="small text-muted mb-1">
+                                <t t-foreach="turn.steps" t-as="step" t-key="step_index">
+                                    <div class="o_ailab_step">
+                                        <i class="oi" t-att-data-icon="step.error ? 'close' : 'check'"/>
+                                        <span class="ms-1 font-monospace" t-out="step.tool"/>
+                                        <span t-if="step.error" class="ms-1" t-out="step.error"/>
+                                    </div>
+                                </t>
+                            </div>
+                            <div t-att-class="{'d-inline-block rounded px-2 py-1 text-start text-break': true, 'bg-primary-subtle': turn.role === 'user', 'bg-100': turn.role !== 'user'}"
+                                 style="white-space: pre-wrap;" t-out="turn.content"/>
+                            <t t-foreach="turn.proposals or []" t-as="proposal" t-key="proposal_index">
+                                <div class="o_ailab_proposal border rounded p-2 mt-1 text-start" t-att-data-status="proposal.status">
+                                    <div class="small text-muted">Modification proposée</div>
+                                    <div t-out="proposal.summary"/>
+                                    <div t-if="proposal.status === 'pending'" class="mt-1">
+                                        <button type="button" class="btn btn-primary btn-sm me-1" name="ailab_confirm"
+                                                t-on-click="() => this.confirm(proposal)">Confirmer</button>
+                                        <button type="button" class="btn btn-secondary btn-sm" name="ailab_refuse"
+                                                t-on-click="() => this.refuse(proposal)">Refuser</button>
+                                    </div>
+                                    <div t-elif="proposal.status === 'done'" class="small text-success">Modification enregistrée.</div>
+                                    <div t-else="" class="small text-muted">Proposition refusée, rien n'a été modifié.</div>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                    <div t-if="this.state.busy" class="text-muted small">
+                        <i class="oi oi-spin" data-icon="progress_activity"/> L'assistant cherche…
+                    </div>
+                </div>
+                <div class="d-flex gap-1 p-2 border-top">
+                    <textarea class="form-control" rows="2" name="ailab_question" placeholder="Votre question"
+                              t-model.proxy="this.state.question" t-ref="this.inputRef"
+                              t-on-keydown="this.onKeydown"/>
+                    <button type="button" class="btn btn-primary" name="ailab_send" title="Envoyer"
+                            t-att-disabled="this.state.busy or !this.state.question.trim()" t-on-click="this.send">
+                        <i class="oi" data-icon="send"/>
+                    </button>
+                </div>
+            </div>
+        </t>
+    </Dropdown>
+</t>
+
+</templates>

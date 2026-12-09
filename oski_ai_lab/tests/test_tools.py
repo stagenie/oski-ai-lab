@@ -68,6 +68,7 @@ class TestTools(TransactionCase):
     def test_agent_loop_with_simulated_provider(self):
         result = self.env['ailab.agent'].with_user(self.employee).ask(
             'outil:count_records {"model": "ailab.request", "filters": {"category": "incident"}}')
+        self.assertEqual(result['proposals'], [])
         self.assertEqual(result['steps'], [{
             'tool': 'count_records',
             'arguments': {'model': 'ailab.request', 'filters': {'category': 'incident'}},

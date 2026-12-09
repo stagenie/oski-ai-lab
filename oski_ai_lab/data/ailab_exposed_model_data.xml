@@ -6,6 +6,8 @@
             ref('field_ailab_request__name'), ref('field_ailab_request__partner_id'),
             ref('field_ailab_request__category'), ref('field_ailab_request__summary'),
             ref('field_ailab_request__state'), ref('field_ailab_request__create_date')])]"/>
+        <field name="write_field_ids" eval="[Command.set([
+            ref('field_ailab_request__state'), ref('field_ailab_request__category')])]"/>
     </record>
     <record id="ailab_exposed_partner" model="ailab.exposed.model">
         <field name="model_id" ref="base.model_res_partner"/>
