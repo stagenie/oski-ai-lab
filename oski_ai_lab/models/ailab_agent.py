@@ -31,7 +31,7 @@ class AilabAgent(models.AbstractModel):
         if not question:
             raise UserError(self.env._("La question est vide."))
         toolbox = self.env['ailab.toolbox']
-        provider = self.env['ailab.provider']._get_default()
+        provider = self.env['ailab.provider']._get_default().with_context(ailab_origin='assistant')
         messages = [{'role': 'system', 'content': SYSTEM_PROMPT % toolbox._models_summary()}]
         for turn in (history or [])[-10:]:
             if turn.get('role') in ('user', 'assistant') and turn.get('content'):

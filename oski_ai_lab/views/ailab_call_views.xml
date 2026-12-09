@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ailab_call_view_list" model="ir.ui.view">
+        <field name="name">ailab.call.list</field>
+        <field name="model">ailab.call</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="create_date" string="Date"/>
+                <field name="user_id"/>
+                <field name="origin"/>
+                <field name="provider_id"/>
+                <field name="tokens_in" sum="Total"/>
+                <field name="tokens_out" sum="Total"/>
+                <field name="duration"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ailab_call_view_pivot" model="ir.ui.view">
+        <field name="name">ailab.call.pivot</field>
+        <field name="model">ailab.call</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="user_id" type="row"/>
+                <field name="origin" type="col"/>
+                <field name="tokens_in" type="measure"/>
+                <field name="tokens_out" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="ailab_call_view_search" model="ir.ui.view">
+        <field name="name">ailab.call.search</field>
+        <field name="model">ailab.call</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <filter name="today" string="Aujourd'hui" domain="[('create_date', '&gt;=', 'today')]"/>
+                <group>
+                    <filter name="group_user" string="Utilisateur" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_origin" string="Origine" context="{'group_by': 'origin'}"/>
+                    <filter name="group_day" string="Jour" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ailab_call_action" model="ir.actions.act_window">
+        <field name="name">Journal des appels</field>
+        <field name="res_model">ailab.call</field>
+        <field name="view_mode">list,pivot</field>
+    </record>
+
+    <menuitem id="ailab_menu_call" name="Journal des appels" parent="ailab_menu_config"
+              action="ailab_call_action" sequence="40"/>
+</odoo>

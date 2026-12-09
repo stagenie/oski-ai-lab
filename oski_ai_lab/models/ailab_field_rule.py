@@ -85,7 +85,10 @@ class AilabFieldRule(models.Model):
         messages = self._build_messages(record)
         if not messages:
             return False
-        answer = self.env['ailab.provider']._get_default()._chat(messages)
+        provider = self.env['ailab.provider']._get_default()
+        if 'ailab_origin' not in self.env.context:
+            provider = provider.with_context(ailab_origin='field')
+        answer = provider._chat(messages)
         return self._parse_answer(record, answer['content'])
 
     # ------------------------------------------------------------------

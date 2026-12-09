@@ -6,3 +6,4 @@ from . import test_server_action
 from . import test_tools
 from . import test_assistant
 from . import test_mcp
+from . import test_call_log

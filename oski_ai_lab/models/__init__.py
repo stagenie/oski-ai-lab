@@ -8,3 +8,4 @@ from . import ailab_toolbox
 from . import ailab_agent
 from . import ailab_mcp
 from . import res_users_apikeys
+from . import ailab_call

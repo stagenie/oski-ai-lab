@@ -32,7 +32,7 @@ class AilabWriter(models.AbstractModel):
             raise UserError(self.env._("Ce document n'a pas de fil de discussion."))
         record = self.env[res_model].browse(res_id).exists()
         record.check_access('read')
-        answer = self.env['ailab.provider']._get_default()._chat([
+        answer = self.env['ailab.provider']._get_default().with_context(ailab_origin='writer')._chat([
             {'role': 'system', 'content': SYSTEM_PROMPT},
             {'role': 'user', 'content': self._draft_context(record, instruction)},
         ])

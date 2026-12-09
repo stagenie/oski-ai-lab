@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Appels à l'IA par utilisateur et par jour ; 0 = pas de plafond. -->
+    <record id="ailab_param_daily_quota" model="ir.config_parameter">
+        <field name="key">oski_ai_lab.daily_quota</field>
+        <field name="value">200</field>
+    </record>
+</odoo>

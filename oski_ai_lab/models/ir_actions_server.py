@@ -32,7 +32,7 @@ class IrActionsServer(models.Model):
         if not record or not rule:
             return False
         try:
-            value = rule._generate(record)
+            value = rule.with_context(ailab_origin='action')._generate(record)
         except UserError as error:
             # Une panne du fournisseur ne doit pas empêcher d'enregistrer la fiche qui a déclenché l'action :
             # le champ reste vide, l'action planifiée du chapitre 4 repassera.
