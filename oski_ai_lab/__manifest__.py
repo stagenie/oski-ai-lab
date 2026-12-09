@@ -1,0 +1,23 @@
+{
+    'name': 'OSki AI Lab',
+    'version': '20.0.1.2.0',
+    'category': 'Productivity',
+    'summary': "Module compagnon du livre « L'IA à l'intérieur, côté code »",
+    'description': """
+Module fil rouge du livre OdooSkills « L'IA à l'intérieur, côté code » (Odoo 20 Community).
+Construit chapitre par chapitre : fournisseur d'IA, bouton de rédaction, champ rempli par l'IA,
+action serveur, outils, assistant, serveur MCP minimal. Un fournisseur simulé permet de tout
+tester sans clé d'API ni réseau.
+    """,
+    'author': 'OdooSkills',
+    'website': 'https://odooskills.com',
+    'license': 'LGPL-3',
+    'depends': ['web'],
+    'data': [
+        'security/ir.access.csv',
+        'views/ailab_provider_views.xml',
+        'data/ailab_provider_data.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

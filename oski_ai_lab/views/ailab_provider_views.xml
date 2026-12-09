@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ailab_provider_view_list" model="ir.ui.view">
+        <field name="name">ailab.provider.list</field>
+        <field name="model">ailab.provider</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="model"/>
+                <field name="base_url"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ailab_provider_view_form" model="ir.ui.view">
+        <field name="name">ailab.provider.form</field>
+        <field name="model">ailab.provider</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_test" type="object" string="Tester" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="kind"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                        <group invisible="kind != 'openai'">
+                            <field name="base_url" required="kind == 'openai'" placeholder="http://127.0.0.1:11434/v1"/>
+                            <field name="model" required="kind == 'openai'" placeholder="qwen2.5:3b"/>
+                            <field name="api_key" password="True"/>
+                            <field name="timeout"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="ailab_provider_action" model="ir.actions.act_window">
+        <field name="name">Fournisseurs d'IA</field>
+        <field name="res_model">ailab.provider</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="ailab_menu_root" name="AI Lab" sequence="90" groups="base.group_system"/>
+    <menuitem id="ailab_menu_config" name="Configuration" parent="ailab_menu_root" sequence="90"/>
+    <menuitem id="ailab_menu_provider" name="Fournisseurs d'IA" parent="ailab_menu_config"
+              action="ailab_provider_action" sequence="10"/>
+</odoo>

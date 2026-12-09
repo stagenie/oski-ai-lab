@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ailab_provider_simulated" model="ailab.provider">
+        <field name="name">Simulé</field>
+        <field name="kind">simulated</field>
+        <field name="sequence">100</field>
+    </record>
+</odoo>

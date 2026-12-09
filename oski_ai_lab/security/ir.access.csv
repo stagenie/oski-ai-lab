@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_ailab_provider_system,ailab.provider: administrateurs,ailab.provider,base.group_system,crud,
