@@ -1,0 +1,49 @@
+name: tests
+
+on:
+  push:
+    branches: [livre]
+    tags: ["ch*"]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Dépôt du livre
+        uses: actions/checkout@v4
+
+      - name: Odoo 20 (branche 20.0, sans historique)
+        uses: actions/checkout@v4
+        with:
+          repository: odoo/odoo
+          ref: "20.0"
+          fetch-depth: 1
+          path: odoo
+
+      - name: Paquets Python d'Odoo, lus dans debian/control
+        run: |
+          sudo apt-get update -q
+          pkgs=$(grep -oP 'python3-[a-z0-9.+-]+' odoo/debian/control | sort -u)
+          sudo apt-get install -y -q $(for p in $pkgs; do apt-cache show "$p" >/dev/null 2>&1 && echo "$p"; done) \
+              python3-websocket
+
+      - name: PostgreSQL 16 du runner
+        run: |
+          sudo systemctl start postgresql.service
+          sudo -u postgres psql -c "CREATE ROLE odoo LOGIN SUPERUSER PASSWORD 'odoo'"
+
+      - name: Installer le module et lancer ses tests
+        shell: bash
+        run: |
+          python3 odoo/odoo-bin --addons-path=odoo/addons,. \
+              --db_host=localhost --db_user=odoo --db_password=odoo -d ci \
+              -i oski_ai_lab --with-demo --load-language=fr_FR \
+              --test-tags /oski_ai_lab --stop-after-init --log-level=test 2>&1 | tee odoo.log
+
+      - name: Lire le journal (un tour sauté laisse un code de retour nul)
+        run: |
+          test "$(grep -c 'tour succeeded' odoo.log)" -eq 3
+          grep -q ' 0 failed, 0 error(s) of ' odoo.log
+          if grep -E ' (ERROR|CRITICAL) ' odoo.log; then exit 1; fi
