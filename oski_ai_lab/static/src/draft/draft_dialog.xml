@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+<t t-name="oski_ai_lab.DraftDialog">
+    <Dialog size="'md'" title.translate="Rédiger avec l'IA">
+        <label class="w-100 mb-3">
+            <span class="d-inline-block mb-2 fw-bold">Que doit dire le message ?</span>
+            <textarea name="ailab_instruction" class="form-control" rows="2"
+                      placeholder="Par exemple : relancer poliment pour la signature du devis"
+                      t-model.proxy="this.state.instruction" t-ref="this.instructionRef"/>
+        </label>
+        <label t-if="this.state.text" class="w-100">
+            <span class="d-inline-block mb-2 fw-bold">Proposition, à relire avant d'insérer</span>
+            <textarea name="ailab_text" class="form-control" rows="8" t-model.proxy="this.state.text"/>
+        </label>
+        <t t-set-slot="footer">
+            <button t-if="this.state.text" name="ailab_insert" class="btn btn-primary"
+                    t-on-click="this.onClickInsert">Insérer dans le message</button>
+            <button name="ailab_propose" class="btn" t-att-class="this.state.text ? 'btn-secondary' : 'btn-primary'"
+                    t-att-disabled="this.state.busy or !this.state.instruction.trim()"
+                    t-on-click="this.onClickPropose">
+                <t t-if="this.state.busy">Rédaction en cours…</t>
+                <t t-elif="this.state.text">Proposer autre chose</t>
+                <t t-else="">Proposer</t>
+            </button>
+            <button class="btn btn-secondary" t-on-click="() => this.props.close()">Fermer</button>
+        </t>
+    </Dialog>
+</t>
+
+</templates>

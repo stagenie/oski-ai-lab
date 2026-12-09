@@ -1,6 +1,6 @@
 {
     'name': 'OSki AI Lab',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.3.0',
     'category': 'Productivity',
     'summary': "Module compagnon du livre « L'IA à l'intérieur, côté code »",
     'description': """
@@ -22,6 +22,14 @@ tester sans clé d'API ni réseau.
     'demo': [
         'demo/ailab_request_demo.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'oski_ai_lab/static/src/**/*',
+        ],
+        'web.assets_tests': [
+            'oski_ai_lab/static/tests/tours/**/*',
+        ],
+    },
     'installable': True,
     'application': True,
 }
