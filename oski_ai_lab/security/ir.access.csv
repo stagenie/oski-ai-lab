@@ -2,3 +2,4 @@ id,name,model_id,group_id/id,operation,domain
 access_ailab_provider_system,ailab.provider: administrateurs,ailab.provider,base.group_system,crud,
 access_ailab_request_user,ailab.request: utilisateurs internes,ailab.request,base.group_user,crud,
 access_ailab_field_rule_system,ailab.field.rule: administrateurs,ailab.field.rule,base.group_system,crud,
+access_ailab_exposed_model_system,ailab.exposed.model: administrateurs,ailab.exposed.model,base.group_system,crud,

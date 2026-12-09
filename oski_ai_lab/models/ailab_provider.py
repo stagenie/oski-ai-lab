@@ -1,3 +1,4 @@
+import json
 import logging
 
 import requests
@@ -43,54 +44,89 @@ class AilabProvider(models.Model):
             raise UserError(self.env._("Aucun fournisseur d'IA n'est configuré."))
         return provider
 
-    def _chat(self, messages):
-        """Envoie une conversation, rend le texte de la réponse.
+    def _chat(self, messages, tools=None):
+        """Envoie une conversation, rend la réponse du modèle.
 
-        :param list messages: [{'role': 'system'|'user'|'assistant', 'content': str}, ...]
-        :return: {'content': str, 'tokens_in': int, 'tokens_out': int}
+        :param list messages: la conversation, au format « chat completions » :
+            [{'role': 'system'|'user'|'assistant'|'tool', 'content': str, ...}, ...]
+        :param list tools: les outils que le modèle peut demander (chapitre 6), ou None
+        :return: {'content': str, 'tool_calls': [{'id', 'name', 'arguments'}], 'tokens_in': int, 'tokens_out': int}
         """
         self.ensure_one()
-        return getattr(self, f'_chat_{self.kind}')(messages)
+        return getattr(self, f'_chat_{self.kind}')(messages, tools=tools)
 
-    def _chat_simulated(self, messages):
-        """Réponse fixe, calculée sans réseau : c'est elle que les tests appellent."""
-        last = next((m['content'] for m in reversed(messages) if m['role'] == 'user'), '')
-        content = "Réponse simulée à : %s" % last[:200]
+    def _chat_simulated(self, messages, tools=None):
+        """Réponse fixe, calculée sans réseau : c'est elle que les tests appellent.
+
+        Avec des outils, un message « outil:<nom> <arguments JSON> » fait demander cet outil,
+        et le résultat de l'outil est répété tel quel : de quoi tester la boucle sans modèle.
+        """
+        last = messages[-1]
+        text = last.get('content') or ''
+        tool_calls = []
+        if last['role'] == 'tool':
+            content = "Résultat : %s" % text[:500]
+        elif tools and text.startswith('outil:'):
+            name, _sep, arguments = text[len('outil:'):].partition(' ')
+            tool_calls = [{'id': 'simule-1', 'name': name, 'arguments': json.loads(arguments or '{}')}]
+            content = ''
+        else:
+            content = "Réponse simulée à : %s" % text[:200]
         return {
             'content': content,
-            'tokens_in': sum(len(m['content'].split()) for m in messages),
+            'tool_calls': tool_calls,
+            'tokens_in': sum(len((m.get('content') or '').split()) for m in messages),
             'tokens_out': len(content.split()),
         }
 
-    def _chat_openai(self, messages):
+    def _chat_openai(self, messages, tools=None):
         """POST <base_url>/chat/completions, le format que parlent la plupart des fournisseurs."""
         if not self.base_url or not self.model:
             raise UserError(self.env._("Le fournisseur « %s » n'a pas d'adresse ou pas de modèle.", self.name))
         headers = {'Content-Type': 'application/json'}
         if self.api_key:
             headers['Authorization'] = 'Bearer %s' % self.api_key
+        payload = {'model': self.model, 'messages': messages}
+        if tools:
+            payload['tools'] = [{'type': 'function', 'function': tool} for tool in tools]
         try:
             response = requests.post(
                 self.base_url.rstrip('/') + '/chat/completions',
-                json={'model': self.model, 'messages': messages},
-                headers=headers, timeout=self.timeout)
+                json=payload, headers=headers, timeout=self.timeout)
             response.raise_for_status()
             data = response.json()
-            content = data['choices'][0]['message']['content']
+            message = data['choices'][0]['message']
+            tool_calls = [{
+                'id': call.get('id') or 'appel-%s' % index,
+                'name': call['function']['name'],
+                'arguments': self._parse_arguments(call['function'].get('arguments')),
+            } for index, call in enumerate(message.get('tool_calls') or [])]
         except requests.exceptions.Timeout:
             raise UserError(self.env._("Le fournisseur d'IA n'a pas répondu en %s secondes.", self.timeout))
         except requests.exceptions.RequestException as error:
             # Le détail va au journal du serveur : il peut contenir l'adresse et un extrait de la demande.
             _logger.warning("ailab: appel au fournisseur %s en échec : %s", self.name, error)
             raise UserError(self.env._("Le fournisseur d'IA est injoignable ou a refusé la demande."))
-        except (ValueError, KeyError, IndexError, TypeError):
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError):
             raise UserError(self.env._("La réponse du fournisseur d'IA n'a pas la forme attendue."))
         usage = data.get('usage') or {}
         return {
-            'content': content or '',
+            'content': message.get('content') or '',
+            'tool_calls': tool_calls,
             'tokens_in': usage.get('prompt_tokens', 0),
             'tokens_out': usage.get('completion_tokens', 0),
         }
+
+    @api.model
+    def _parse_arguments(self, arguments):
+        """Les arguments d'un appel d'outil arrivent en texte JSON ; un modèle peut l'écrire mal."""
+        if isinstance(arguments, dict):
+            return arguments
+        try:
+            parsed = json.loads(arguments or '{}')
+        except ValueError:
+            return {}
+        return parsed if isinstance(parsed, dict) else {}
 
     def action_test(self):
         """Bouton « Tester » de la fiche : une question, la réponse en notification."""

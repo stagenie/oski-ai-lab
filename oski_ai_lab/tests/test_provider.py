@@ -47,7 +47,7 @@ class TestProvider(TransactionCase):
 
         with patch.object(requests, 'post', return_value=Response()) as post:
             answer = self.remote._chat([{'role': 'user', 'content': "Dis bonjour"}])
-        self.assertEqual(answer, {'content': "Bonjour.", 'tokens_in': 7, 'tokens_out': 2})
+        self.assertEqual(answer, {'content': "Bonjour.", 'tool_calls': [], 'tokens_in': 7, 'tokens_out': 2})
         args, kwargs = post.call_args
         self.assertEqual(args[0], 'http://ia.exemple.test/v1/chat/completions')
         self.assertEqual(kwargs['headers']['Authorization'], 'Bearer cle-secrete')

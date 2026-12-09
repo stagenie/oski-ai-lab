@@ -5,7 +5,7 @@ from odoo.tests import HttpCase, TransactionCase, new_test_user, tagged
 
 
 def answer(text):
-    return {'content': text, 'tokens_in': 0, 'tokens_out': 0}
+    return {'content': text, 'tool_calls': [], 'tokens_in': 0, 'tokens_out': 0}
 
 
 class TestFieldRule(TransactionCase):

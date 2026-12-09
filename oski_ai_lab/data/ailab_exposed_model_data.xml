@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ailab_exposed_request" model="ailab.exposed.model">
+        <field name="model_id" ref="model_ailab_request"/>
+        <field name="field_ids" eval="[Command.set([
+            ref('field_ailab_request__name'), ref('field_ailab_request__partner_id'),
+            ref('field_ailab_request__category'), ref('field_ailab_request__summary'),
+            ref('field_ailab_request__state'), ref('field_ailab_request__create_date')])]"/>
+    </record>
+    <record id="ailab_exposed_partner" model="ailab.exposed.model">
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="field_ids" eval="[Command.set([
+            ref('base.field_res_partner__name'), ref('base.field_res_partner__city'),
+            ref('base.field_res_partner__country_id')])]"/>
+    </record>
+</odoo>

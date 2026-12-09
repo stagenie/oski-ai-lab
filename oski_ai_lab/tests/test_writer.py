@@ -20,7 +20,7 @@ class TestWriter(TransactionCase):
     def test_draft_uses_thread_and_instruction(self):
         Provider = self.env.registry['ailab.provider']
         with patch.object(Provider, '_chat_simulated', autospec=True,
-                          return_value={'content': " Bonjour. ", 'tokens_in': 0, 'tokens_out': 0}) as chat:
+                          return_value={'content': " Bonjour. ", 'tool_calls': [], 'tokens_in': 0, 'tokens_out': 0}) as chat:
             result = self.env['ailab.writer'].with_user(self.employee).draft_message(
                 'ailab.request', self.request.id, "Répondre que le devis part demain")
         self.assertEqual(result, {'text': "Bonjour."})
