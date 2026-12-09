@@ -1,6 +1,6 @@
 {
     'name': 'OSki AI Lab',
-    'version': '20.0.1.7.0',
+    'version': '20.0.1.8.0',
     'category': 'Productivity',
     'summary': "Module compagnon du livre « L'IA à l'intérieur, côté code »",
     'description': """

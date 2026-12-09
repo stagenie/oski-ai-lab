@@ -6,3 +6,5 @@ from . import ir_actions_server
 from . import ailab_exposed_model
 from . import ailab_toolbox
 from . import ailab_agent
+from . import ailab_mcp
+from . import res_users_apikeys

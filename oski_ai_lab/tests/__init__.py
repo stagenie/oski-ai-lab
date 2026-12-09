@@ -5,3 +5,4 @@ from . import test_field_rule
 from . import test_server_action
 from . import test_tools
 from . import test_assistant
+from . import test_mcp
