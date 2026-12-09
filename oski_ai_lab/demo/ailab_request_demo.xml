@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ailab_request_r1" model="ailab.request">
+        <field name="name">Livraison incomplète</field>
+        <field name="partner_id" ref="base.res_partner_2"/>
+        <field name="description">Bonjour, nous avons reçu ce matin la commande de douze chaises de bureau, mais le carton n'en contenait que dix. Le bon de livraison indique bien douze. Pouvez-vous nous envoyer les deux manquantes cette semaine ? Nous en avons besoin pour l'ouverture du nouveau plateau lundi.</field>
+    </record>
+    <record id="ailab_request_r2" model="ailab.request">
+        <field name="name">Tarif pour 40 bureaux</field>
+        <field name="partner_id" ref="base.res_partner_12"/>
+        <field name="description">Bonjour, nous équipons un étage complet au premier trimestre. Pourriez-vous nous faire une offre pour quarante bureaux réglables et les caissons assortis, livraison et montage compris ? Merci d'indiquer le délai.</field>
+    </record>
+    <record id="ailab_request_r3" model="ailab.request">
+        <field name="name">Facture en double</field>
+        <field name="partner_id" ref="base.res_partner_3"/>
+        <field name="description">Bonjour, nous avons reçu deux fois la même facture ce mois-ci, avec deux numéros différents et le même montant. Laquelle devons-nous régler ? Merci d'annuler l'autre.</field>
+    </record>
+    <record id="ailab_request_r4" model="ailab.request">
+        <field name="name">Horaires du service après-vente</field>
+        <field name="partner_id" ref="base.res_partner_4"/>
+        <field name="description">Bonjour, votre service après-vente est-il joignable le samedi ? Nous aimerions faire passer un technicien pour régler un fauteuil.</field>
+    </record>
+    <record id="ailab_request_r5" model="ailab.request">
+        <field name="name">Tiroir bloqué</field>
+        <field name="partner_id" ref="base.res_partner_10"/>
+        <field name="description">Bonjour, le tiroir du caisson livré la semaine dernière ne s'ouvre plus : la serrure tourne dans le vide. Le meuble est sous garantie. Que devons-nous faire ?</field>
+    </record>
+    <record id="ailab_request_r6" model="ailab.request">
+        <field name="name">Changement d'adresse de livraison</field>
+        <field name="partner_id" ref="base.res_partner_2"/>
+        <field name="description">Bonjour, à partir du mois prochain nos livraisons doivent arriver à l'entrepôt et non plus au siège. Pouvez-vous mettre notre fiche à jour ? Je vous envoie l'adresse complète par retour.</field>
+    </record>
+</odoo>

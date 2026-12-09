@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ailab_request_view_list" model="ir.ui.view">
+        <field name="name">ailab.request.list</field>
+        <field name="model">ailab.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="category"/>
+                <field name="summary"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'new'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ailab_request_view_form" model="ir.ui.view">
+        <field name="name">ailab.request.form</field>
+        <field name="model">ailab.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_done" type="object" string="Marquer traitée" class="btn-primary"
+                            invisible="state == 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Objet de la demande"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="category"/>
+                            <field name="summary"/>
+                        </group>
+                    </group>
+                    <group string="Demande">
+                        <field name="description" nolabel="1" colspan="2" placeholder="Le texte de la demande, tel que le client l'a écrit"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="ailab_request_view_search" model="ir.ui.view">
+        <field name="name">ailab.request.search</field>
+        <field name="model">ailab.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter name="new" string="Nouvelles" domain="[('state', '=', 'new')]"/>
+                <filter name="no_category" string="Sans catégorie" domain="[('category', '=', False)]"/>
+                <group>
+                    <filter name="by_category" string="Catégorie" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="ailab_request_action" model="ir.actions.act_window">
+        <field name="name">Demandes</field>
+        <field name="res_model">ailab.request</field>
+        <field name="path">ai-lab</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

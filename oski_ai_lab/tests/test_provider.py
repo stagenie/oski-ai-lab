@@ -12,6 +12,8 @@ class TestProvider(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.simulated = cls.env.ref('oski_ai_lab.ailab_provider_simulated')
+        # La base de travail peut porter d'autres fiches : le test ne garde que les siennes.
+        (cls.env['ailab.provider'].search([]) - cls.simulated).active = False
         cls.remote = cls.env['ailab.provider'].create({
             'name': "Distant", 'kind': 'openai', 'sequence': 1,
             'base_url': 'http://ia.exemple.test/v1/', 'model': 'modele-test', 'api_key': 'cle-secrete',

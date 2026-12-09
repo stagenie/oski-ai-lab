@@ -12,11 +12,15 @@ tester sans clé d'API ni réseau.
     'author': 'OdooSkills',
     'website': 'https://odooskills.com',
     'license': 'LGPL-3',
-    'depends': ['web'],
+    'depends': ['web', 'mail'],
     'data': [
         'security/ir.access.csv',
+        'views/ailab_request_views.xml',
         'views/ailab_provider_views.xml',
         'data/ailab_provider_data.xml',
+    ],
+    'demo': [
+        'demo/ailab_request_demo.xml',
     ],
     'installable': True,
     'application': True,
