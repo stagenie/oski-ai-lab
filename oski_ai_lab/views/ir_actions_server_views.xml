@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_server_action_form_ailab" model="ir.ui.view">
+        <field name="name">ir.actions.server.form.ailab</field>
+        <field name="model">ir.actions.server</field>
+        <field name="inherit_id" ref="base.view_server_action_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@name='action_content']//notebook" position="before">
+                <group invisible="state != 'ailab'">
+                    <field name="ailab_rule_id" required="state == 'ailab'" options="{'no_create': True}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

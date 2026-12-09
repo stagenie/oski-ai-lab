@@ -1,6 +1,6 @@
 {
     'name': 'OSki AI Lab',
-    'version': '20.0.1.4.0',
+    'version': '20.0.1.5.0',
     'category': 'Productivity',
     'summary': "Module compagnon du livre « L'IA à l'intérieur, côté code »",
     'description': """
@@ -12,17 +12,19 @@ tester sans clé d'API ni réseau.
     'author': 'OdooSkills',
     'website': 'https://odooskills.com',
     'license': 'LGPL-3',
-    'depends': ['web', 'mail'],
+    'depends': ['web', 'mail', 'base_automation'],
     'data': [
         'security/ir.access.csv',
         'views/ailab_request_views.xml',
         'views/ailab_provider_views.xml',
         'views/ailab_field_rule_views.xml',
+        'views/ir_actions_server_views.xml',
         'data/ailab_provider_data.xml',
         'data/ailab_field_rule_data.xml',
     ],
     'demo': [
         'demo/ailab_request_demo.xml',
+        'demo/ailab_automation_demo.xml',
     ],
     'assets': {
         'web.assets_backend': [
